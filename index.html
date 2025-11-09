@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application Todo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 Mes Tâches</h1>
+            <p class="subtitle">Organisez votre journée</p>
+        </header>
+
+        <div class="todo-input-section">
+            <div class="input-container">
+                <input 
+                    type="text" 
+                    id="taskInput" 
+                    placeholder="Ajouter une nouvelle tâche..." 
+                    maxlength="200"
+                >
+                <button id="addBtn" class="btn-add">Ajouter</button>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <button class="filter-btn active" data-filter="all">Toutes</button>
+            <button class="filter-btn" data-filter="active">Actives</button>
+            <button class="filter-btn" data-filter="completed">Terminées</button>
+        </div>
+
+        <div class="todo-list-section">
+            <ul id="todoList" class="todo-list">
+                <!-- Les tâches seront ajoutées ici dynamiquement -->
+            </ul>
+            <div id="emptyState" class="empty-state">
+                <p>📭 Aucune tâche pour le moment</p>
+                <p class="empty-hint">Ajoutez une tâche pour commencer !</p>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="stat">
+                <span class="stat-label">Total:</span>
+                <span id="totalCount" class="stat-value">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Actives:</span>
+                <span id="activeCount" class="stat-value">0</span>
+            </div>
+            <div class="stat">
+                <span class="stat-label">Terminées:</span>
+                <span id="completedCount" class="stat-value">0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal pour modifier une tâche -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Modifier la tâche</h2>
+            <input 
+                type="text" 
+                id="editInput" 
+                placeholder="Modifier la tâche..." 
+                maxlength="200"
+            >
+            <div class="modal-buttons">
+                <button id="saveEditBtn" class="btn-save">Enregistrer</button>
+                <button id="cancelEditBtn" class="btn-cancel">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
